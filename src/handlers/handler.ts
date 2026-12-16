@@ -116,9 +116,13 @@ export abstract class Handler {
         }
 
         // pull
-        logger.info(`git pulling branch ${chalk.green(targetBranch)}...`);
-        if (!this.options.dryRun) {
-            await git.pull(targetBranch);
+        if (this.options.skip?.pull) {
+            logger.info(`skipped git pulling branch ${chalk.green(targetBranch)}`);
+        } else {
+            logger.info(`git pulling branch ${chalk.green(targetBranch)}...`);
+            if (!this.options.dryRun) {
+                await git.pull(targetBranch);
+            }
         }
 
         const pkg = readPackageJson(this.options.packageJsonPath);
