@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.2](https://github.com/worktile/pkg-manager/compare/v0.2.1...v0.2.2) (2026-12-16)
+
+
+### Features
+
+* support .mjs configuration files ([604df9f](https://github.com/worktile/pkg-manager/commit/604df9f906b0c96c7a3e86cc05374df1bfaf6351))
+* support skip.pull for release and publish ([7997bea](https://github.com/worktile/pkg-manager/commit/7997bea6039bdefdf762debc34a8e220030670ef))
+
 ## [0.2.1](https://github.com/worktile/pkg-manager/compare/v0.2.0...v0.2.1) (2026-11-23)
 
 
