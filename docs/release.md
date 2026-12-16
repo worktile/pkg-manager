@@ -56,6 +56,8 @@ wpm release [major | minor | patch | premajor | preminor | prepatch | prerelease
 
 > 除命令行参数外，以上选项都可以写在 `.wpmrc.js`、`.wpmrc.json`、`package.json` 的 `wpm` 字段等配置文件中（使用 camelCase 名称，如 `releaseCommitMessageFormat`）。命令行参数优先级更高。
 
+> 配置文件支持 `.js`、`.cjs`、`.mjs`、`.ts`、`.json`、`.yaml`、`.yml` 扩展名。其中 `.mjs` 依赖 Node.js 的 `require(esm)` 能力，需要 Node.js `>= 20.19` 或 `>= 22.12`；低于该版本请改用 `.js` / `.cjs` / `.ts`。
+
 ### `--config <path>`
 
 指定本次命令读取的 wpm 配置文件，用于一个仓库维护多份配置（如 Monorepo 整仓发布 / 独立发布 / 分组发布）：
@@ -64,7 +66,7 @@ wpm release [major | minor | patch | premajor | preminor | prepatch | prerelease
 wpm release --config wpm.all.config.js minor
 ```
 
-未指定时按 `package.json` 的 `wpm` 字段、`.wpmrc*`、`wpm.config.js` 的顺序自动查找。详见 [Monorepo 发布](./monorepo)。
+未指定时按 `package.json` 的 `wpm` 字段、`.wpmrc*`、`wpm.config.*` 的顺序自动查找，`.mjs` 后缀的配置文件同样参与自动查找。详见 [Monorepo 发布](./monorepo)。
 
 ### `--default-branch`
 
