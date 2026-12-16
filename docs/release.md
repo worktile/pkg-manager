@@ -101,6 +101,7 @@ wpm publish --dry-run
 
 | 跳过项            | 适用命令          | 说明                                                                 |
 | ----------------- | ----------------- | -------------------------------------------------------------------- |
+| `pull`            | release / publish | 不执行发布前的 `git pull`（保留当前工作区的本地提交与分支状态）      |
 | `branch`          | release           | 不创建 Release 分支，直接在当前分支上提交                            |
 | `bump`            | release           | 不修改版本号文件                                                     |
 | `versionCheck`    | release           | 允许目标版本 ≤ 当前版本（见下方 `--skip.versionCheck`）              |
@@ -111,7 +112,7 @@ wpm publish --dry-run
 | `tag`             | publish           | 不创建 Tag（此时 `push` 也会失败，因为无 Tag 可推）                  |
 | `confirm`         | release / publish | 跳过分支确认交互，直接在当前分支执行                                 |
 
-> `Skip` 类型中还声明了 `pull`、`pr`，当前版本尚未实现对应生命周期，配置后不会产生效果。
+> `Skip` 类型中还声明了 `pr`，当前版本尚未实现对应生命周期，配置后不会产生效果。
 
 `--skip.branch --skip.bump`
 

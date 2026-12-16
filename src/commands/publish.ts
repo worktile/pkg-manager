@@ -28,6 +28,11 @@ export const publishCommand: CommandModule = {
             desc: ` 'Map of steps in the release process that should be skipped, bump,changelog,commit,branch,tag,push',`,
             default: false
         });
+        yargs.option('skip.pull', {
+            type: 'boolean',
+            desc: `Skip pulling the target branch from remote before publish`,
+            default: false
+        });
         return yargs;
     },
     handler: async (argv: any) => {

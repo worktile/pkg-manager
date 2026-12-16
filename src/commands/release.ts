@@ -61,6 +61,10 @@ export const releaseCommand: CommandModule = {
                 desc: `Skip confirmation prompt`,
                 boolean: true
             })
+            .option('skip.pull', {
+                desc: `Skip pulling the target branch from remote before release`,
+                boolean: true
+            })
             .option('skip.versionCheck', {
                 desc: 'Skip the requirement that the target version must be greater than the current version. The target must still be valid SemVer.',
                 boolean: true
